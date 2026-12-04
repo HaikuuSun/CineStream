@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineStream</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <h1>Cine<span>Stream</span></h1>
+    <nav class="navegacion">
+      <button class="boton-nav activo" data-vista="cartelera">Cartelera</button>
+      <button class="boton-nav" data-vista="compras" id="nav-compras">Mis compras</button>
+      <button class="boton-nav" data-vista="admin" id="nav-admin" hidden>Administración</button>
+    </nav>
+    <div class="acciones">
+      <span class="chip" id="estado-api">API: comprobando…</span>
+      <span id="usuario-actual"></span>
+      <button class="boton secundario" id="boton-autenticacion">Ingresar</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div id="aviso" class="aviso oculto" role="alert"></div>
+
+    <section id="vista-cartelera" class="vista">
+      <div class="titulo-seccion">
+        <h2>Cartelera</h2>
+        <input type="search" id="buscador" placeholder="Buscar por título o género…" aria-label="Buscar películas">
+      </div>
+      <div id="peliculas" class="rejilla"></div>
+      <p id="vacio" class="texto-suave oculto">No hay películas para mostrar. Agrega una con <code>python crear.py</code> desde la carpeta backend.</p>
+    </section>
+
+    <section id="vista-compras" class="vista oculto">
+      <h2>Mis compras</h2>
+      <div id="compras"></div>
+    </section>
+
+    <section id="vista-admin" class="vista oculto">
+      <h2>Administración</h2>
+      <div class="panel-admin">
+        <form id="form-pelicula" class="formulario">
+          <h3>Crear película</h3>
+          <input name="titulo" placeholder="Título" required>
+          <input name="genero" placeholder="Género" required>
+          <input name="duracion_min" type="number" min="1" max="600" placeholder="Duración (min)" required>
+          <input name="clasificacion" placeholder="Clasificación" required>
+          <textarea name="descripcion" placeholder="Descripción" required></textarea>
+          <input name="fecha_estreno" type="date" required>
+          <button type="submit" class="boton">Crear película</button>
+        </form>
+        <form id="form-funcion" class="formulario">
+          <h3>Crear función</h3>
+          <select name="pelicula_id" id="selector-peliculas" required>
+            <option value="">Selecciona una película</option>
+          </select>
+          <input name="sala" placeholder="Sala" required>
+          <input name="fecha_hora" type="datetime-local" required>
+          <input name="precio" type="number" min="0" step="0.01" placeholder="Precio" required>
+          <input name="total_asientos" type="number" min="1" max="780" value="60" required>
+          <input name="asientos_por_fila" type="number" min="1" max="30" value="10" required>
+          <button type="submit" class="boton">Crear función</button>
+        </form>
+        <section class="lista-admin">
+          <h3>Películas</h3>
+          <div id="peliculas-admin"></div>
+        </section>
+        <section class="lista-admin">
+          <h3>Funciones</h3>
+          <div id="funciones-admin"></div>
+        </section>
+        <section class="lista-admin">
+          <h3>Usuarios</h3>
+          <div id="usuarios-admin"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialogo-autenticacion">
+    <form id="form-auth" class="formulario">
+      <h2 id="titulo-auth">Ingresar</h2>
+      <input name="nombre_completo" placeholder="Nombre y apellido" minlength="3" hidden>
+      <input name="correo" type="email" placeholder="Correo" required>
+      <input name="password" type="password" placeholder="Contraseña" required>
+      <input name="generos_preferidos" placeholder="Géneros preferidos (separados por coma)" hidden>
+      <div class="acciones-formulario">
+        <button type="button" class="boton secundario" id="cambiar-auth">Crear cuenta</button>
+        <button type="submit" class="boton">Continuar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialogo-funcion">
+    <div class="formulario">
+      <h2 id="titulo-funcion">Selecciona tus asientos</h2>
+      <div id="mapa-asientos" class="mapa-asientos"></div>
+      <div class="acciones-formulario">
+        <button type="button" class="boton secundario" id="cerrar-funcion">Cerrar</button>
+        <button type="button" class="boton" id="comprar-asientos">Comprar selección</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="dialogo-admin">
+    <form id="form-admin" class="formulario">
+      <h2 id="titulo-dialogo-admin"></h2>
+      <div id="campos-dialogo-admin"></div>
+      <div class="acciones-formulario">
+        <button type="button" class="boton secundario" id="cancelar-dialogo-admin">Cancelar</button>
+        <button type="submit" class="boton">Guardar cambios</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/inicio.js"></script>
+</body>
+</html>
