@@ -1,0 +1,15 @@
+# Base de datos
+pymongo[srv]>=4.6
+python-dotenv>=1.0
+
+# API
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+
+# Seguridad
+bcrypt>=4.1
+PyJWT>=2.8
+
+# Recibos PDF
+reportlab>=4.0

@@ -1,0 +1,115 @@
+:root {
+  --fondo: #0b0b0d;
+  --superficie: #17171b;
+  --borde: #2a2a31;
+  --texto: #ececf1;
+  --suave: #9a9aa6;
+  --rojo: #e50914;
+  --rojo-oscuro: #b20710;
+  --verde: #2ecc71;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.barra {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 14px 24px;
+  background: var(--superficie); border-bottom: 2px solid var(--rojo);
+}
+.barra h1 { margin: 0; font-size: 1.4rem; letter-spacing: .5px; }
+.barra h1 span { color: var(--rojo); }
+.estados { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  padding: 4px 12px; border-radius: 999px; font-size: .8rem;
+  background: var(--fondo); border: 1px solid var(--borde); color: var(--suave);
+}
+.chip.ok { color: var(--verde); border-color: var(--verde); }
+.chip.error { color: #ff6b6b; border-color: var(--rojo); }
+
+.contenedor { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+.titulo-seccion {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 16px;
+}
+.titulo-seccion h2 { margin: 0; }
+
+input[type="search"] {
+  min-width: 260px; padding: 10px 14px; border-radius: 8px;
+  background: var(--superficie); color: var(--texto); border: 1px solid var(--borde);
+}
+input[type="search"]:focus { outline: 2px solid var(--rojo); border-color: transparent; }
+
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+
+.tarjeta {
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px;
+  padding: 16px; display: flex; flex-direction: column; gap: 8px;
+}
+.tarjeta h3 { margin: 0; font-size: 1.1rem; }
+.tarjeta .meta { color: var(--suave); font-size: .85rem; }
+.tarjeta p { margin: 0; font-size: .9rem; color: #c9c9d1; }
+.etiqueta {
+  align-self: flex-start; padding: 2px 8px; border-radius: 4px; font-size: .75rem;
+  background: var(--rojo-oscuro); color: #fff;
+}
+
+.aviso {
+  padding: 12px 16px; margin-bottom: 16px; border-radius: 8px;
+  background: #2a1114; border: 1px solid var(--rojo); color: #ffb3b8;
+}
+.texto-suave { color: var(--suave); }
+.oculto { display: none; }
+code { background: var(--superficie); padding: 2px 6px; border-radius: 4px; }
+
+.navegacion, .acciones, .acciones-formulario { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.boton, .boton-nav {
+  border: 1px solid var(--rojo); background: var(--rojo); color: white;
+  border-radius: 7px; padding: 8px 12px; cursor: pointer;
+}
+.boton.secundario, .boton-nav {
+  background: transparent; border-color: var(--borde);
+}
+.boton-nav.activo { border-color: var(--rojo); color: #fff; }
+.boton:hover { background: var(--rojo-oscuro); }
+.tarjeta button { margin-top: auto; }
+.formulario {
+  min-width: min(420px, 86vw); display: grid; gap: 10px;
+  background: var(--superficie); color: var(--texto); border: 0;
+}
+.formulario input, .formulario textarea, .formulario select {
+  width: 100%; padding: 10px; border-radius: 7px;
+  background: var(--fondo); color: var(--texto); border: 1px solid var(--borde);
+}
+.formulario textarea { min-height: 90px; resize: vertical; }
+dialog {
+  border: 1px solid var(--borde); border-radius: 12px; background: var(--superficie);
+  color: var(--texto); padding: 20px;
+}
+dialog::backdrop { background: rgba(0, 0, 0, .75); }
+.panel-admin { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.panel-admin .formulario { padding: 16px; border: 1px solid var(--borde); border-radius: 10px; min-width: 0; }
+.lista-admin { border: 1px solid var(--borde); border-radius: 10px; padding: 16px; }
+.mapa-asientos { display: grid; grid-template-columns: repeat(10, minmax(32px, 44px)); gap: 7px; justify-content: center; }
+.asiento {
+  min-width: 32px; height: 34px; border: 1px solid var(--borde); border-radius: 6px;
+  background: #24242b; color: #fff; cursor: pointer;
+}
+.asiento.disponible:hover { border-color: var(--verde); }
+.asiento.seleccionado { background: var(--verde); border-color: var(--verde); }
+.asiento.ocupado, .asiento.reservado { background: #555; color: #bbb; cursor: not-allowed; }
+.compra { border: 1px solid var(--borde); border-radius: 9px; padding: 14px; margin-bottom: 10px; }
+
+@media (max-width: 600px) {
+  .barra, .contenedor { padding-left: 14px; padding-right: 14px; }
+  input[type="search"] { width: 100%; min-width: 0; }
+}
